@@ -32,9 +32,19 @@
 
     @include mix.responsive('mobile') {
         width: 100%;
-        overflow-y: scroll;
+        overflow-x: scroll;
         padding: 1rem;
         gap: 1rem;
+    }
+
+    @include mix.responsive('tablet') {
+        width: 100%;
+        overflow-x: scroll;
+        padding: 1rem;
+        gap: 1rem;
+
+        @include mix.scrollbars();
+       
     }
 
     .ref-card {
@@ -47,6 +57,11 @@
 
         @include mix.responsive('mobile') {
             min-width: 280px;
+            padding: 0 1rem;
+        }
+
+        @include mix.responsive('tablet') {
+            min-width: 380px;
             padding: 0 1rem;
         }
 

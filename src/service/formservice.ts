@@ -124,7 +124,7 @@ export function setupFormInputs(): void {
 
     const isValid = name.length >= 7;
     const message = isValid
-      ? "Name hat ein gültiges Format."
+      ? ""
       : "Der Name muss mindestens 7 Zeichen lang sein.";
 
     updateStatus(nameStatus, isValid ? "valid" : "invalid", message);
@@ -145,7 +145,7 @@ export function setupFormInputs(): void {
 
     const isValid = EMAIL_PATTERN.test(email);
     const message = isValid
-      ? "E-Mail-Adresse hat ein gültiges Format."
+      ? ""
       : "Bitte gib eine gültige E-Mail-Adresse ein.";
 
     updateStatus(emailStatus, isValid ? "valid" : "invalid", message);
@@ -178,7 +178,7 @@ export function setupFormInputs(): void {
       return;
     }
 
-    updateStatus(messageStatus, "valid", "Nachricht hat ein gültiges Format.");
+    updateStatus(messageStatus, "valid", "");
     messageInput.setCustomValidity("");
   };
 
@@ -194,7 +194,7 @@ export function setupFormInputs(): void {
       return;
     }
 
-    updateStatus(privacyStatus, "valid", "Datenschutzerklärung bestätigt.");
+    updateStatus(privacyStatus, "valid", "");
     privacyCheckbox.setCustomValidity("");
   };
 

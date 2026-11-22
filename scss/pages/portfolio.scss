@@ -1,0 +1,5 @@
+@use '../abstract/mixings.scss' as mix;
+
+.portfolio-section {
+    @include mix.animate-fade-in(2s, ease-in-out, 1s, 150px, 10%, 25%);
+}

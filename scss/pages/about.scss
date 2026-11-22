@@ -5,7 +5,7 @@
     overflow-x: clip;
     @include mix.animate-fade-in(1s, ease-in-out, 0s, -150px, 10%, 35%);
 
-     @include mix.responsive(mobile){
+    @include mix.responsive(mobile) {
         @include mix.animate-fade-in(2s, ease-in-out, 1s, 150px, 0%, 25%);
 
     }
@@ -29,6 +29,12 @@
         display: flex;
         flex-direction: column;
     }
+
+    @include mix.responsive(tablet) {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 .about-content-left {
@@ -47,7 +53,11 @@
 
     figure {
         margin: 50px auto;
-        min-height: calc(100vh - 75px);
+        min-height: calc(50vh - 75px);
+
+        @include mix.responsive(tablet) {
+            min-height: calc(50vh - 75px);
+        }
     }
 
     img {
@@ -133,7 +143,13 @@
             width: 60%;
             bottom: 233px;
             right: -175px;
-
         }
+
+        @include mix.responsive(tablet) {
+            width: 40%;
+            bottom: 233px;
+            right: -175px;
+        }
+
     }
 }

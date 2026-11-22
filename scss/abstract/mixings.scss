@@ -1,3 +1,4 @@
+
 @mixin flex-center() {
     display: flex;
     justify-content: center;
@@ -168,7 +169,7 @@
 }
 
 // Mixin für den versetzten Rahmen
-@mixin offset-border($border-color: #000, $border-width: 2px, $offset: 5px) {
+@mixin offset-border($border-color: #000, $border-width: 3px, $offset: 5px) {
     position: relative;
 
     &::after {
@@ -205,3 +206,27 @@
 //   // Mixin aufrufen (Farbe, Rahmenstärke, Versatz)
 //   @include offset-border(#ff4500, 3px, 10px);
 // }
+
+
+@mixin scrollbars(
+  $size: 8px,
+  $radius: 16px,
+  $foreground-color: #00bc8f,
+  $background-color: #333
+) {
+  // For Chrome & Safari
+  &::-webkit-scrollbar {
+    width: $size;
+    height: $size;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $foreground-color;
+    border-radius: $radius;
+  }
+  &::-webkit-scrollbar-track {
+    background: $background-color;
+  }
+
+  // Standard version (Firefox only for now)
+//   scrollbar-color: $foreground-color $background-color;
+}

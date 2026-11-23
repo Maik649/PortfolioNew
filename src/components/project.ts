@@ -15,7 +15,7 @@ let totalProjects: number = 3;
 
 function Project(project: ProjectProps){
         return `<div id="${project.id}" class="project">
-                    <h3>${project.id} / ${totalProjects}</h3>
+                   
                     <span class="content-left">
                         <img src="${project.src}" alt="Project Image ${project.id}">
                         <img class="regangel-icon" src="/img/regangel.png" alt="${regangelName}">

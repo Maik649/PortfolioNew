@@ -82,9 +82,10 @@
 
         >label {
             color: white;
-            font-size: 1.4rem;
+            font-size: clamp(1.25rem, 2vw, 1.4rem);
             line-height: 1.4;
             cursor: pointer;
+            text-align: left;
 
             a {
                 color: var.$text-color-tertiary;
@@ -119,7 +120,7 @@
         }
 
         .validation-message {
-            font-size: 0.875rem;
+            font-size: clamp(1rem, 2vw, 1.25rem);
             line-height: 1.25;
             overflow-wrap: anywhere;
         }
@@ -153,7 +154,7 @@
             top: 25px;
             left: 10px;
             color: white;
-            font-size: 1.45rem;
+            font-size:clamp(1.25rem, 2vw, 1.45rem) ;
             pointer-events: none;
             transition: all 0.2s ease-in-out;
         }
@@ -165,7 +166,7 @@
             border-bottom: 3px solid gray;
             background: transparent;
             color: white;
-            font-size: clamp(1rem, 3vw, 1.25rem);
+            font-size: clamp(1rem, 2vw, 1.25rem);
 
             &:focus {
                 outline: unset;
@@ -230,7 +231,7 @@
             outline: unset;
             border: unset;
             border-bottom: 3px solid white;
-            font-size: clamp(1rem, 3vw, 1.25rem);
+            font-size: clamp(1.10rem, 2vw, 1.4rem);
             text-align: left;
 
             &:focus {

@@ -10,7 +10,9 @@ let skillIcon8 = '../../img/icons/18_Iconss3(8).svg';
 let skillIcon9 = '../../img/icons/18_Iconss3(9).svg';
 let skillIcon10 = '../../img/icons/18_Iconss3(10).svg';
 let skillIcon11 = '../../img/icons/vite_logo_icon.png';
-let skillIcon12 = '../../img/icons/react_icon.png';
+let skillIcon13 = '../../img/icons/18_Iconss3(11).svg';
+let skillIcon14 = '../../img/icons/18_Iconss3(12).svg';
+let skillIcon15 = '../../img/icons/18_Iconss3(13).svg';
 
 export function Skill(){
     return `<section id="skill" class="skill-section">
@@ -36,38 +38,51 @@ export function Skill(){
           ${ImageComponent("location-icon", skillIcon1, "Skill Icon")}
           <span>Type Script</span>
           </span>
+          <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon11, "Skill Icon")}
+           <span>Vite</span>
+            </span>
+              <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon14, "Skill Icon")}
+           <span>React</span>
+            </span>
+             <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon13, "Skill Icon")}
+           <span>Vue</span>
+            </span>
+          <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon7, "Skill Icon")}
+          <span>Angular</span>
+          </span>
+           
+          
         <span class="skill-icon">
           ${ImageComponent("location-icon", skillIcon5, "Skill Icon")}
           <span>API</span>
           </span>
-        <span class="skill-icon">
-          ${ImageComponent("location-icon", skillIcon6, "Skill Icon")}
-          <span>Scrum</span>
+       <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon10, "Skill Icon")}
+          <span>Material Design</span>
           </span>
         <span class="skill-icon">
           ${ImageComponent("location-icon", skillIcon8, "Skill Icon")}
           <span>Supabase</span>
           </span>
-        <span class="skill-icon">
-          ${ImageComponent("location-icon", skillIcon7, "Skill Icon")}
-          <span>Angular</span>
+           <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon15, "Skill Icon")}
+          <span>Firebase</span>
+          </span>
+          <span class="skill-icon">
+          ${ImageComponent("location-icon", skillIcon6, "Skill Icon")}
+          <span>Scrum</span>
           </span>
         <span class="skill-icon">
           ${ImageComponent("location-icon", skillIcon9, "Skill Icon")}
           <span>Git / GitHub</span>
           </span>
-        <span class="skill-icon">
-          ${ImageComponent("location-icon", skillIcon10, "Skill Icon")}
-          <span>Material Design</span>
-          </span>
-          <span class="skill-icon">
-          ${ImageComponent("location-icon", skillIcon11, "Skill Icon")}
-           <span>Vite</span>
-            </span>
-                  <span class="skill-icon">
-                  ${ImageComponent("location-icon", skillIcon12, "Skill Icon")}
-                  <span>React</span>
-                  </span>
+       
+          
+                
           </figure>
           <div class="skill-bottom-content">
              ${ImageComponent("location-icon", skillIcon10, "Skill Icon")}

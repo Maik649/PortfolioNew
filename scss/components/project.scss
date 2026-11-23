@@ -15,20 +15,14 @@
     }
 
     .project {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
+        display: grid;
         width: 100%;
         $offset: 1rem;
         gap: 3.75rem;
-
-        h3:first-child {
-            display: none
-        }
+        grid-template-columns: 1.75fr 1fr 0.5fr;
 
         @include mixing.responsive('mobile') {
-            flex-direction: column;
-            align-items: center;
+            grid-template-columns: auto;
             gap: 0.75rem;
 
             h3:first-child {
@@ -39,19 +33,21 @@
         }
 
         @include mixing.responsive('tablet') {
-            flex-direction: column;
-              align-items: center;
+            grid-template-columns: auto;
 
+            h3:first-child {
+                display: block;
+                width: 100%;
+                text-align: left
+            }
         }
 
         .content-left {
             display: flex;
             flex-direction: column;
             position: relative;
-            width: min(600px, 100%);
             height: fit-content;
             z-index: 1;
-
             background: #0a0a0a;
             background: -webkit-linear-gradient(rgb(100, 100, 100), rgb(100, 100, 100));
             background: linear-gradient(rgb(100, 100, 100), rgb(100, 100, 100));
@@ -86,11 +82,11 @@
             opacity: 0;
             transform: translateX(10px);
             flex-direction: column;
-            gap: 1.25rem;
-            left: -50%;
+            gap: 0.25rem;
+            left: -100%;
+            width: min(600px, 100%);
             position: relative;
-            width: min(500px, 100%);
-            transition: opacity 0.355s ease, transform 0.255s ease;
+            transition: opacity 0.255s ease, transform 0.255s ease;
             z-index: 0;
 
             @include mixing.responsive('mobile') {
@@ -98,6 +94,7 @@
                 left: 0;
                 align-items: center;
             }
+
             @include mixing.responsive('tablet') {
                 opacity: 1;
                 left: 0;
@@ -105,12 +102,22 @@
             }
 
             & h2 {
+                font-size: clamp(1.25rem, 2.5vw, 36px);
                 margin: 0;
-                font-size: clamp(1rem, 5vw, 42px);
+            }
+
+            h3 {
+                margin: 0;
+                font-size: clamp(1.0rem, 2.5vw, 24px);
 
                 @include mixing.responsive('mobile') {
                     width: 100%;
                 }
+            }
+
+            p {
+
+                font-size: clamp(1rem, 2.5vw, 1.25rem);
             }
 
             .button-section {
@@ -119,16 +126,13 @@
                 gap: 15px;
 
                 @include mixing.responsive('mobile') {
-                    flex-direction: column;
+                    grid-template-columns: auto;
                 }
-
-
             }
 
             &:hover {
                 opacity: 1;
                 left: 50%;
-
             }
         }
 
@@ -165,8 +169,8 @@
                 visibility: visible;
                 height: auto;
                 left: 0;
+                width: min(450px, 100%);
                 transition: all 0.2s ease-in;
-
 
                 & h2 {
                     margin: 0;
@@ -175,12 +179,18 @@
         }
 
         &:nth-child(even) {
-            flex-direction: row-reverse;
+            grid-auto-flow: column;
             right: 0%;
             position: relative;
+             grid-template-columns: 1fr 1.75fr 0.5fr;
+
+            >:nth-child(2) {
+                order: -1;
+                width: min(500px, 100%);
+            }
 
             @include mixing.responsive('mobile') {
-                flex-direction: column;
+                grid-auto-flow: dense;
 
                 .content-right {
                     opacity: 1;
@@ -192,7 +202,7 @@
             }
 
             @include mixing.responsive('tablet') {
-                flex-direction: column;
+                grid-auto-flow: dense;
 
             }
 
@@ -205,17 +215,15 @@
                 @include mixing.responsive('mobile') {
                     width: 40px;
                 }
-
             }
 
             &:hover {
-
-
                 .content-right {
                     opacity: 1;
                     visibility: visible;
                     height: auto;
                     right: 50%;
+                    width: min(500px, 100%);
                     transition: all 0.2s ease-in;
                 }
 
@@ -227,7 +235,13 @@
 
         @include mixing.responsive('mobile') {
             h3:last-child {
-                display: none;
+                order: -3;
+            }
+        }
+
+        @include mixing.responsive('tablet') {
+            h3:last-child {
+                order: -3;
             }
         }
     }

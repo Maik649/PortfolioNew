@@ -1,5 +1,14 @@
 @use '../abstract/mixings.scss' as mix;
 
 .portfolio-section {
-    @include mix.animate-fade-in(2s, ease-in-out, 1s, 150px, 10%, 25%);
+    @include mix.animate-fade-in(2s, ease-in-out, 1s, 150px, 10%, 20%);
+    gap: 1rem;
+    p{
+        margin: 1.25rem auto;
+        width: 65%;
+    }
+
+    .portfolio-content{
+       
+    }
 }

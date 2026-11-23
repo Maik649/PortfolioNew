@@ -5,6 +5,13 @@
     @include mix.animate-fade-in(2s, ease-in-out, 1s, 150px, 10%, 35%);
     overflow-x: clip;
 
+    @include mix.responsive(tablet) {
+        h2 {
+            width: 50%;
+        }
+
+    }
+
     .skill-content {
         width: 100%;
         border-right: 3px solid var.$footer-color ;
@@ -17,6 +24,12 @@
         flex-direction: column;
         position: relative;
         min-height: 75vh;
+        
+        @include mix.responsive(tablet) {
+            
+            top: -80px;
+            padding: 5rem 1rem;
+        }
 
         &::after {
             content: "";

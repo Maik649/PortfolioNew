@@ -19,9 +19,11 @@
         width: 100%;
         $offset: 1rem;
         gap: 3.75rem;
-        grid-template-columns: 1.75fr 1fr 0.5fr;
+        grid-template-columns: 1.75fr 1.75fr 0.5fr;
+
 
         @include mixing.responsive('mobile') {
+
             grid-template-columns: auto;
             gap: 0.75rem;
 
@@ -61,6 +63,10 @@
                 object-fit: cover;
 
                 @include mixing.responsive('mobile') {
+                    opacity: 1;
+                }
+
+                @include mixing.responsive('tablet') {
                     opacity: 1;
                 }
             }
@@ -130,19 +136,29 @@
                 }
             }
 
+            
+            
             &:hover {
                 opacity: 1;
                 left: 50%;
             }
+            
         }
 
         &:hover {
-
-
             .content-left {
                 @include mixing.offset-border(#161616, 3px, $offset);
 
                 @include mixing.responsive('mobile') {
+
+                    // !!!!!1Korrektes implementieren!!!!
+
+
+                    // @include mixing.hover-supported() {
+                
+                    // }
+                    
+
                     $offset: 8px;
                     @include mixing.offset-border(#161616, 3px, $offset);
                 }
@@ -182,15 +198,19 @@
             grid-auto-flow: column;
             right: 0%;
             position: relative;
-             grid-template-columns: 1fr 1.75fr 0.5fr;
+            grid-template-columns: 1.75fr 1.75fr 0.5fr;
 
             >:nth-child(2) {
                 order: -1;
-                width: min(500px, 100%);
             }
 
             @include mixing.responsive('mobile') {
-                grid-auto-flow: dense;
+                grid-auto-flow: row;
+                grid-template-columns: 1fr;
+
+                >:nth-child(2) {
+                    order: 1;
+                }
 
                 .content-right {
                     opacity: 1;
@@ -202,8 +222,12 @@
             }
 
             @include mixing.responsive('tablet') {
-                grid-auto-flow: dense;
+                grid-auto-flow: row;
+                grid-template-columns: 1fr;
 
+                >:nth-child(2) {
+                    order: 1;
+                }
             }
 
             & .regangel-icon {

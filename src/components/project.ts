@@ -16,10 +16,10 @@ let totalProjects: number = 3;
 function Project(project: ProjectProps){
         return `<div id="${project.id}" class="project">
                    
-                    <span class="content-left">
+                    <div class="content-left">
                         <img src="${project.src}" alt="Project Image ${project.id}">
                         <img class="regangel-icon" src="/img/regangel.png" alt="${regangelName}">
-                    </span>
+                    </div>
 
                     <div class="content-right">
                     

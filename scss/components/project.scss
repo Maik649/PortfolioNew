@@ -132,7 +132,7 @@
                 gap: 15px;
 
                 @include mixing.responsive('mobile') {
-                    grid-template-columns: auto;
+                    flex-direction: column;
                 }
             }
 

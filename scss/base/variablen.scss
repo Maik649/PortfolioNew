@@ -36,10 +36,21 @@ $limitet-width: 1440px;
     height: max-content;
     cursor: pointer;
     display: block;
-    
+
+    @include mix.responsive(mobile) {
+
+        padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+    }
+
+
 
     &.--small {
         min-width: 200px;
+
+        @include mix.responsive(mobile) {
+
+            padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+        }
 
         img {
             position: relative;
@@ -70,6 +81,7 @@ $limitet-width: 1440px;
         gap: 10px;
         transition: all 0.255s ease-in;
         cursor: pointer;
+
         img {
             display: inline-block;
             opacity: 1;
@@ -79,9 +91,13 @@ $limitet-width: 1440px;
             left: 1.25rem;
             transition: all 0.050s ease-out;
         }
+
+        @include mix.responsive(mobile) {
+            padding: 0.5rem 0.5rem 0.5rem 0.5rem;
+        }
     }
 
     @include mix.responsive(mobile) {
-        padding: 15px;
+        padding: 0.5rem 0.5rem 0.5rem 0.5rem;
     }
 }

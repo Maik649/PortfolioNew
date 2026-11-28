@@ -17,7 +17,7 @@ let skillIcon15 = '../../img/icons/18_Iconss3(13).svg';
 export function Skill(){
     return `<section id="skill" class="skill-section">
     <div class="limitet">
-      <h2>Meine Skills </h2>
+      <h2 data-i18n="skills-headline">Meine Skills </h2>
 
       <article class="skill-content">
         <figure class="skill-figure-grid">
@@ -86,7 +86,7 @@ export function Skill(){
           </figure>
           <div class="skill-bottom-content">
              ${ImageComponent("location-icon", skillIcon10, "Skill Icon")}
-             <span>Sie sehen die benötigte Fähigkeit nicht? <span><a class="skill-contact-link" href="#contact">Kontaktieren Sie mich.</a></span> Ich bin immer bereit zu lernen!</span>
+             <span><span data-i18n="skills-footer-start">Sie sehen die benötigte Fähigkeit nicht?</span> <span><a class="skill-contact-link" href="#contact" data-i18n="skills-footer-contact">Kontaktieren Sie mich.</a></span> <span data-i18n="skills-footer-end">Ich bin immer bereit zu lernen!</span></span>
              </div>
       </article>
        <div class="about-arrow-bottom-right">

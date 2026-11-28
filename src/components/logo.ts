@@ -1,6 +1,6 @@
 export function setupLogo() {
     return `
-    <div class="logo">
+    <div class="logo footer-logo">
         <p>[</p>
         <p>M</p>
         <p></p>

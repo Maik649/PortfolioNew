@@ -11,7 +11,7 @@
     cursor: pointer;
 
     @include mix.responsive(mobile) {
-        width: 35px;
+        width: 55px;
     }
 }
 
@@ -25,6 +25,7 @@
 
     @include mix.responsive(mobile) {
         margin: 3px 0;
+        width: 35px;
     }
 }
 
@@ -36,6 +37,7 @@
 
     &.burger-menu.open span:nth-child(1) {
         transform: rotate(45deg) translate(-4px, 17px);
+        width: 35px;
     }
 
     &.burger-menu.open span:nth-child(2) {
@@ -50,11 +52,12 @@
 }
 
 .burger-menu.open span:nth-child(1) {
-    transform: rotate(45deg) translate(2px, 17px);
+    transform: rotate(45deg) translate(0px, 15px);
+    width: 35px;
 }
 
 .burger-menu.open span:nth-child(2) {
-    transform: rotate(-45deg) translate(11px, -8px);
+    transform: rotate(-45deg) translate(10px, -8px);
     width: 23px;
 }
 

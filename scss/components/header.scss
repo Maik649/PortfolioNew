@@ -1,5 +1,7 @@
 @use 'logo';
 @use '../base/variablen' as var;
+@use '../abstract/mixings' as mix;
+
 
 .main-header {
     display: flex;
@@ -72,4 +74,39 @@
     flex-direction: row;
     align-items: center;
     gap: 1rem;
+}
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    margin-right: 2rem;
+
+    @include mix.responsive(mobile) {
+        margin-right: 1rem;
+    }
+
+    button {
+        border: 2px solid var.$text-color-primary;
+        background: transparent;
+        color: var.$text-color-primary;
+        cursor: pointer;
+        font-family: var.$font-denary;
+        padding: 0.3rem 1rem;
+        transition: background-color 0.2s ease, color 0.2s ease;
+        font-size: clamp(0.85rem, 2vw, 1rem);
+
+        &:hover,
+        &.is-active {
+            background-color: var.$text-color-secondary;
+            border-color: var.$secondary-color;
+            color: var.$text-color-primary;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var.$secondary-color;
+            outline-offset: 3px;
+        }
+    }
 }

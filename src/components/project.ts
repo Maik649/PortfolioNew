@@ -9,9 +9,10 @@ interface ProjectProps {
     sub_headline: string,
     name: string;
     description: string;
+    descriptionKey: string;
 }
 
-let totalProjects: number = 3;
+let totalProjects: number = 4;
 
 function Project(project: ProjectProps){
         return `<div id="${project.id}" class="project">
@@ -25,7 +26,7 @@ function Project(project: ProjectProps){
                     
                     <h2>${project.name}</h2>
                     <h3>${project.sub_headline}</h3>
-                    <p>${project.description}</p>
+                    <p data-i18n="${project.descriptionKey}">${project.description}</p>
 
                     <div class="button-section">
                      ${Link(`${project.link_1} `, '--primary-btn --small','_blank', undefined,'Github', '../../img/icons/susses-icon.svg')}

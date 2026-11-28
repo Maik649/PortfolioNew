@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "Overpass";
+  src: url("/fonts/overpass/overpass-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Syne";
+  src: url("/fonts/Syne-Extra.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Overpass", Arial, sans-serif;
+  color: #2b2a2a;
+  background: #fffcf3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  color: #087c62;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 3px solid #087c62;
+  outline-offset: 3px;
+}
+
+.legal-page {
+  width: min(100% - 2rem, 860px);
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+
+.legal-header {
+  margin-bottom: 2rem;
+}
+
+.legal-header h1 {
+  margin: 1.5rem 0 0.75rem;
+  font-family: "Syne", Arial, sans-serif;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.legal-header p,
+.legal-section p,
+.legal-section li {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.legal-section {
+  padding: 1.5rem 0;
+  border-top: 1px solid #d6d2c8;
+}
+
+.legal-section h2 {
+  margin-bottom: 0.75rem;
+  font-family: "Syne", Arial, sans-serif;
+  font-size: 1.4rem;
+}
+
+.legal-section p + p {
+  margin-top: 0.75rem;
+}
+
+.legal-section address {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+  font-style: normal;
+  line-height: 1.7;
+}
+
+.legal-section ul {
+  padding-left: 1.5rem;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d6d2c8;
+}
+
+.legal-updated {
+  margin-top: 2rem;
+  color: #5b5954;
+  font-size: 0.9rem;
+}

@@ -34,13 +34,13 @@ setTimeout(() => {
             <nav class="main-nav">
             <ul>
             <li>
-            ${Link('#about', 'nav-link', '', undefined, 'About Me' )}
+            ${Link('#about', 'nav-link', '', undefined, '<span data-i18n="nav-about">About Me</span>' )}
             </li>
             <li>
-            ${Link('#portfolio','nav-link','',undefined, 'Portfolio')}
+            ${Link('#portfolio','nav-link','',undefined, '<span data-i18n="nav-portfolio">Portfolio</span>')}
             </li>
             <li>
-            ${Link('#contact', 'nav-link', '', undefined, 'Contact' )}
+            ${Link('#contact', 'nav-link', '', undefined, '<span data-i18n="nav-contact">Contact</span>' )}
             </li>
             </ul>
             <div class="shape-content">
@@ -55,6 +55,10 @@ setTimeout(() => {
             <div>
             </div>
             </nav>
+            <div class="language-switch" role="group" aria-label="Language">
+                <button type="button" data-language="en" aria-pressed="false">EN</button>
+                <button type="button" data-language="de" aria-pressed="false">DE</button>
+            </div>
              ${setupBurgerMenu()}
     </div>
 </header>

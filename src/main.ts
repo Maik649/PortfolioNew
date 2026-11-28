@@ -11,6 +11,7 @@ import { setupFooter } from './components/footer';
 import { setupScrollTop } from './components/scrollTop';
 import { toggleMenu } from './components/burger-menu';
 import {setupFormInputs} from './service/formservice'
+import { setupI18n } from './service/i18n';
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
@@ -25,9 +26,12 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
   ${setupFooter()}
     `;
-    setupFormInputs()
-    setupScrollTop()
-    toggleMenu()
+    setupFormInputs();
+    setupScrollTop();
+    toggleMenu();
+    void setupI18n().catch((error: unknown) => {
+      console.error("Could not initialize page translations.", error);
+    });
     
 });
 

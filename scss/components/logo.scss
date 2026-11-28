@@ -34,21 +34,22 @@
         height: 56px;
         transform: rotate(5deg);
         z-index: 3;
-         @include mix.responsive(mobile){
-                 left: 52px;
+
+        @include mix.responsive(mobile) {
+            left: 52px;
         }
     }
 
     p:nth-child(4) {
         position: relative;
         top: 5px;
-        left: -4px;
+        left: -6px;
         background-color: transparent;
     }
 
     p:nth-child(5) {
         position: relative;
-        left: -12px;
+        left: -10px;
         background-color: transparent;
     }
 }
@@ -64,3 +65,4 @@
 .logo-link:active {
     color: var.$text-color-primary;
 }
+

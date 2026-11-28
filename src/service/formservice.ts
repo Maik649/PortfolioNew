@@ -1,3 +1,5 @@
+import { translate } from "./i18n";
+
 const EMAIL_PATTERN = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}$/;
 const MESSAGE_CODE_PATTERN =
   /<\/?[a-z][^>]*>|<!--|-->|javascript\s*:|\bon[a-z]+\s*=|\b(?:eval|alert|prompt|confirm)\s*\(|\b(?:document|window|console)\s*\.|\b(?:const|let|var)\s+[A-Za-z_$]|\bfunction\s*[A-Za-z_$]*\s*\(|=>/i;
@@ -81,6 +83,7 @@ export function setupFormInputs(): void {
   const submitButton = document.createElement("button");
   submitButton.type = "submit";
   submitButton.className = "--primary-btn --send";
+  submitButton.dataset.i18n = "form-submit";
   submitButton.textContent = "Senden";
   submitButton.disabled = true;
   formFooter.append(submitButton);
@@ -116,7 +119,7 @@ export function setupFormInputs(): void {
     const name = nameInput.value.trim();
 
     if (!name) {
-      const message = showEmptyError ? "Bitte füllen Sie dieses Feld aus." : "";
+      const message = showEmptyError ? translate("form-error-name-empty") : "";
       updateStatus(nameStatus, showEmptyError ? "invalid" : null, message);
       nameInput.setCustomValidity(message);
       return;
@@ -125,7 +128,7 @@ export function setupFormInputs(): void {
     const isValid = name.length >= 7;
     const message = isValid
       ? ""
-      : "Der Name muss mindestens 7 Zeichen lang sein.";
+      : translate("form-error-name-length");
 
     updateStatus(nameStatus, isValid ? "valid" : "invalid", message);
     nameInput.setCustomValidity(isValid ? "" : message);
@@ -137,7 +140,7 @@ export function setupFormInputs(): void {
     const email = emailInput.value.trim();
 
     if (!email) {
-      const message = showEmptyError ? "Bitte geben sie ihre Nachricht ein." : "";
+      const message = showEmptyError ? translate("form-error-email-empty") : "";
       updateStatus(emailStatus, showEmptyError ? "invalid" : null, message);
       emailInput.setCustomValidity(message);
       return;
@@ -146,7 +149,7 @@ export function setupFormInputs(): void {
     const isValid = EMAIL_PATTERN.test(email);
     const message = isValid
       ? ""
-      : "Bitte gib eine gültige E-Mail-Adresse ein.";
+      : translate("form-error-email-invalid");
 
     updateStatus(emailStatus, isValid ? "valid" : "invalid", message);
     emailInput.setCustomValidity(isValid ? "" : message);
@@ -158,21 +161,21 @@ export function setupFormInputs(): void {
     const message = messageInput.value.trim();
 
     if (!message) {
-      const error = showEmptyError ? "Bitte geben sie ihre Nachricht ein." : "";
+      const error = showEmptyError ? translate("form-error-message-empty") : "";
       updateStatus(messageStatus, showEmptyError ? "invalid" : null, error);
       messageInput.setCustomValidity(error);
       return;
     }
 
     if (Array.from(message).length < 10) {
-      const error = "Die Nachricht muss mindestens 10 Zeichen lang sein.";
+      const error = translate("form-error-message-length");
       updateStatus(messageStatus, "invalid", error);
       messageInput.setCustomValidity(error);
       return;
     }
 
     if (MESSAGE_CODE_PATTERN.test(message)) {
-      const error = "Bitte geben Sie keinen HTML- oder JavaScript-Code ein.";
+      const error = translate("form-error-message-code");
       updateStatus(messageStatus, "invalid", error);
       messageInput.setCustomValidity(error);
       return;
@@ -187,7 +190,7 @@ export function setupFormInputs(): void {
   ): void => {
     if (!privacyCheckbox.checked) {
       const error = showError
-        ? "Bitte stimmen Sie der Datenschutzerklärung zu."
+        ? translate("form-error-privacy")
         : "";
       updateStatus(privacyStatus, showError ? "invalid" : null, error);
       privacyCheckbox.setCustomValidity(error);
@@ -257,8 +260,8 @@ export function setupFormInputs(): void {
     isSending = true;
     updateSubmitButton();
     clearFeedback();
-    formFeedback.textContent = "Nachricht wird gesendet …";
-    submitButton.textContent = "Wird gesendet …";
+    formFeedback.textContent = translate("form-sending");
+    submitButton.textContent = translate("form-sending-button");
 
     try {
       const response = await fetch("/api/contact.php", {
@@ -279,11 +282,11 @@ export function setupFormInputs(): void {
       try {
         result = await response.json();
       } catch {
-        throw new Error("Der Server hat eine ungültige Antwort zurückgegeben.");
+        throw new Error(translate("form-error-server-response"));
       }
 
       if (!isContactApiResponse(result)) {
-        throw new Error("Der Server hat eine ungültige Antwort zurückgegeben.");
+        throw new Error(translate("form-error-server-response"));
       }
 
       if (!response.ok || !result.success) {
@@ -302,7 +305,7 @@ export function setupFormInputs(): void {
       validatePrivacy(false);
 
       formFeedback.classList.add("is-success");
-      formFeedback.textContent = result.message;
+      formFeedback.textContent = translate("form-success");
          setTimeout(() => {
             formFeedback.textContent = "";
             formFeedback.classList.remove("is-success", "is-error");
@@ -312,11 +315,11 @@ export function setupFormInputs(): void {
       formFeedback.textContent =
         error instanceof Error
           ? error.message
-          : "Die Nachricht konnte nicht versendet werden.";
+          : translate("form-error-send");
       console.error("Kontaktformular-Versand fehlgeschlagen.", error);
     } finally {
       isSending = false;
-      submitButton.textContent = "Senden";
+      submitButton.textContent = translate("form-submit");
       updateSubmitButton();
     }
   });

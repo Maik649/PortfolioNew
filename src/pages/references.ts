@@ -18,7 +18,7 @@ export function References(){
     return `<section id="references" class="references-section">
                 <div class="limitet references-content">
                     <h2 data-i18n="references-headline">References</h2>
-                    <p class="ref-headline" data-i18n="references-intro">Ich arbeite sowohl eigenständig als auch im Team. Hier ist, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.</p>
+                    <p class="ref-headline" data-i18n="references-intro">Ich arbeite gerne im Team, als auch eigenständig. Hier ist, was meine Kollegen über die Zusammenarbeit mit mir zu sagen haben.</p>
 
                     <div class="card-section">
                         ${myReferences.map((ReferencesProps) => myRef(ReferencesProps)).join(' ')}          

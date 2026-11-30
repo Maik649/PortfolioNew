@@ -15,7 +15,7 @@ export function setupFooter() {
         <span>&copy; 2026 Maik Pankow. <span data-i18n="footer-rights"></span></span>
     </div>
     <div class="footer-content-right">
-    <div class="">
+    <div class="footer-icon-content">
     
      ${Link('#contact', '','',undefined,ImageComponent("location-icon", locationIconPath_1, "Location Icon"))}
                 ${Link('https://github.com/Maik649','', '_blank',undefined, ImageComponent("location-icon", locationIconPath_2, "Location Icon"))}

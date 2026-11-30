@@ -36,7 +36,7 @@ export function Contact(){
     <div class="privacy-consent">
       <input id="privacy-consent" type="checkbox" name="privacyAccepted" required aria-describedby="privacy-status">
 
-          <label for="privacy-consent"><span data-i18n="contact-privacy-start">Ich habe die</span> <a href="/datenschutz.html" target="_blank" rel="noopener noreferrer" data-i18n="contact-privacy-link">Datenschutzerklärung</a> <span data-i18n="contact-privacy-end">gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.</span></label>
+          <label for="privacy-consent"><span data-i18n="contact-privacy-start">Ich habe die</span> <a href="/privacy-policy.html" target="" rel="noopener noreferrer" data-i18n="contact-privacy-link">Datenschutzerklärung</a> <span data-i18n="contact-privacy-end">gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.</span></label>
           <span class="validation-status" id="privacy-status" aria-live="polite">
           <img alt="">
         <span class="validation-message"></span>

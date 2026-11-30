@@ -1,4 +1,6 @@
 @use '../abstract/mixings' as mixing;
+@use '../base/variablen' as var;
+
 
 .project-list {
     display: flex;
@@ -29,7 +31,8 @@
             h3:first-child {
                 display: block;
                 width: 100%;
-                text-align: left
+                text-align: left;
+               
             }
         }
 
@@ -113,8 +116,9 @@
 
             h3 {
                 margin: 0;
-                font-size: clamp(1.0rem, 2.5vw, 24px);
-
+                font-size: clamp(1.0rem, 2.5vw, 20px);
+                 color: var.$text-color-tertiary;
+                    width: 100%;
                 @include mixing.responsive('mobile') {
                     width: 100%;
                 }
